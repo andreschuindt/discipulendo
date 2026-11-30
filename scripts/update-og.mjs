@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const path = "public/landing.html";
 const title = "DISCIPULENDO - Para quem ama Jesus, ler e aprender.";
-const image = "https://discipulendo.vercel.app/discipulendo-og-fundadores-por-mes-1080.jpg?v=20261110";
+const image = "https://discipulendo.vercel.app/discipulendo-og-programa-fundadores-20261130-1080.jpg?v=20261130";
 let content = readFileSync(path, "utf8");
 
 const titleTag = /<title[^>]*>[\s\S]*?<\/title>/i;
@@ -21,7 +21,7 @@ for (const [attr,key,value] of [
  ["property","og:image:type","image/jpeg"],
  ["property","og:image:width","1080"],
  ["property","og:image:height","1080"],
- ["property","og:image:alt","DISCIPULENDO — para 100 membros fundadores: de R$ 47,00 por R$ 37,00 por mês"],
+ ["property","og:image:alt","PROGRAMA DISCIPULENDO — condição para os 100 primeiros membros fundadores: de R$ 47,00 por R$ 12,00 no primeiro mês; R$ 37,00 por mês nos seguintes"],
  ["name","twitter:title",title],
  ["name","twitter:image",image]
 ]) replaceMeta(attr,key,value);
@@ -35,6 +35,7 @@ console.log("OG da landing atualizado: "+title+" | "+image);
 const layoutPath = "app/layout.tsx";
 let layout = readFileSync(layoutPath,"utf8");
 layout = layout.replaceAll("https://discipulendo.vercel.app/discipulendo-compartilhar-oferta-100-cupons.jpg",image)
+               .replaceAll("https://discipulendo.vercel.app/discipulendo-og-fundadores-por-mes-1080.jpg?v=20261110",image)
                .replaceAll("DISCIPULENDO | Discipulado Cristão e Formação Espiritual",title)
                .replaceAll("DISCIPULENDO | 100 cupons especiais disponíveis",title);
 writeFileSync(layoutPath,layout);
