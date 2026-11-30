@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const file = "public/landing.html";
-const checkout = "https://payfast.greenn.com.br/52999/offer/k4Cdeb";
+const checkout = "https://payfast.greenn.com.br/52999/offer/C567JY?cupom=SOMOSDISCIPULOS&ch_id=145007";
 let html = readFileSync(file, "utf8");
 const offer = [
 '<section class="pricing pricing-nova" id="inscricao">',
