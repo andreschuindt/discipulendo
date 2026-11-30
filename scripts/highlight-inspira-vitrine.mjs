@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const destination = "https://inspira.greenn.club/vitrine";
+const destination = "https://inspiragente.vercel.app/";
 const oldDestination = "https://almacuidada.my.canva.site/vemser";
-const ctaText = "Conheça a plataforma do Projeto Inspira";
+const ctaText = "Conheça a plataforma do Programa Inspira Gente";
 const css = String.raw`<style id="inspira-vitrine-destaque-css">
 #inicio ~ * .inspira-vitrine-cta,
 a.inspira-vitrine-cta {
@@ -44,7 +44,7 @@ let html = readFileSync(landingPath, "utf8");
 const anchorPattern = /<a\b[^>]*>[\s\S]*?<\/a>/gi;
 const specificAnchor = Array.from(html.matchAll(anchorPattern), m => m[0])
   .find(a => a.includes("alma-benefit-button-primary") && a.includes(ctaText));
-if (!specificAnchor) throw new Error("Botão de acesso ao Projeto Inspira não encontrado na landing.");
+if (!specificAnchor) throw new Error("Botão de acesso ao Programa Inspira Gente não encontrado na landing.");
 html = html.replace(specificAnchor, (anchor) => {
   const prev = /href="([^"]+)"/.exec(anchor);
   if (!prev || (prev[1]!==oldDestination && prev[1]!==destination)) {
@@ -52,7 +52,7 @@ html = html.replace(specificAnchor, (anchor) => {
   }
   return anchor.replace(/href="[^"]+"/, 'href="'+destination+'"')
                .replace('alma-benefit-button-primary', 'alma-benefit-button-primary inspira-vitrine-cta')
-               .replace('target="_blank"', 'target="_blank" aria-label="Abrir a vitrine do Projeto Inspira em nova aba"');
+               .replace('target="_blank"', 'target="_blank" aria-label="Abrir a vitrine do Programa Inspira Gente em nova aba"');
 });
 html=html.replace('class="alma-benefit-closing"', 'class="alma-benefit-closing inspira-vitrine-highlight"');
 if(!html.includes('id="inspira-vitrine-destaque-css"')) html=html.replace("</head>",css+"</head>");
@@ -68,4 +68,4 @@ for(const p of ["app/page.tsx","app/reference-fixes.css"]) {
   }
  } catch(err){if(err.code!=="ENOENT")throw err;}
 }
-console.log("Botão da vitrine do Projeto Inspira atualizado e destacado: "+destination);
+console.log("Botão da vitrine do Programa Inspira Gente atualizado e destacado: "+destination);
