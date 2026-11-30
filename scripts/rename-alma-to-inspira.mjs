@@ -2,28 +2,28 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const replacements = [
-  ["A contratação é processada pela Greenn e poderá aparecer com o nome Alma Cuidada, plataforma que hospeda a jornada DISCIPULENDO.", "A contratação é processada pela Greenn. Confira a identificação da cobrança no checkout e no comprovante. A jornada DISCIPULENDO integra o Projeto Inspira."],
-  ["Conheça mais a Plataforma Alma Cuidada", "Conheça a plataforma do Projeto Inspira"],
-  ["Conheça a Plataforma Alma Cuidada", "Conheça a plataforma do Projeto Inspira"],
-  ["no ecossistema Alma Cuidada", "no ecossistema do Projeto Inspira"],
-  ["ao ecossistema Alma Cuidada", "ao ecossistema do Projeto Inspira"],
-  ["do ecossistema Alma Cuidada", "do ecossistema do Projeto Inspira"],
-  ["à Plataforma Alma Cuidada", "à plataforma do Projeto Inspira"],
-  ["da Plataforma Alma Cuidada", "da plataforma do Projeto Inspira"],
-  ["na Plataforma Alma Cuidada", "na plataforma do Projeto Inspira"],
-  ["pela Plataforma Alma Cuidada", "pela plataforma do Projeto Inspira"],
-  ["para a Plataforma Alma Cuidada", "para a plataforma do Projeto Inspira"],
-  ["com a Plataforma Alma Cuidada", "com a plataforma do Projeto Inspira"],
-  ["Plataforma Alma Cuidada", "Plataforma do Projeto Inspira"],
-  ["pela Alma Cuidada", "pelo Projeto Inspira"],
-  ["da Alma Cuidada", "do Projeto Inspira"],
-  ["na Alma Cuidada", "no Projeto Inspira"],
-  ["à Alma Cuidada", "ao Projeto Inspira"],
-  ["a Alma Cuidada", "o Projeto Inspira"],
-  ["A Alma Cuidada", "O Projeto Inspira"],
-  ["ALMA CUIDADA", "PROJETO INSPIRA"],
-  ["alma cuidada", "Projeto Inspira"],
-  ["Alma Cuidada", "Projeto Inspira"]
+  ["A contratação é processada pela Greenn e poderá aparecer com o nome Alma Cuidada, plataforma que hospeda a jornada DISCIPULENDO.", "A contratação é processada pela Greenn. Confira a identificação da cobrança no checkout e no comprovante. A jornada DISCIPULENDO integra o Programa Inspira Gente."],
+  ["Conheça mais a Plataforma Alma Cuidada", "Conheça a plataforma do Programa Inspira Gente"],
+  ["Conheça a Plataforma Alma Cuidada", "Conheça a plataforma do Programa Inspira Gente"],
+  ["no ecossistema Alma Cuidada", "no ecossistema do Programa Inspira Gente"],
+  ["ao ecossistema Alma Cuidada", "ao ecossistema do Programa Inspira Gente"],
+  ["do ecossistema Alma Cuidada", "do ecossistema do Programa Inspira Gente"],
+  ["à Plataforma Alma Cuidada", "à plataforma do Programa Inspira Gente"],
+  ["da Plataforma Alma Cuidada", "da plataforma do Programa Inspira Gente"],
+  ["na Plataforma Alma Cuidada", "na plataforma do Programa Inspira Gente"],
+  ["pela Plataforma Alma Cuidada", "pela plataforma do Programa Inspira Gente"],
+  ["para a Plataforma Alma Cuidada", "para a plataforma do Programa Inspira Gente"],
+  ["com a Plataforma Alma Cuidada", "com a plataforma do Programa Inspira Gente"],
+  ["Plataforma Alma Cuidada", "Plataforma do Programa Inspira Gente"],
+  ["pela Alma Cuidada", "pelo Programa Inspira Gente"],
+  ["da Alma Cuidada", "do Programa Inspira Gente"],
+  ["na Alma Cuidada", "no Programa Inspira Gente"],
+  ["à Alma Cuidada", "ao Programa Inspira Gente"],
+  ["a Alma Cuidada", "o Programa Inspira Gente"],
+  ["A Alma Cuidada", "O Programa Inspira Gente"],
+  ["ALMA CUIDADA", "PROGRAMA INSPIRA GENTE"],
+  ["alma cuidada", "Programa Inspira Gente"],
+  ["Alma Cuidada", "Programa Inspira Gente"]
 ];
 
 const targets = [];
@@ -57,10 +57,10 @@ for(const p of targets){
    const count=(source.match(/alma[\s\u00a0]+cuidada/ig)||[]).length;
    total+=count;changed++;
    writeFileSync(p,result);
-   console.log("Projeto Inspira em "+p+": "+count+" alteração(ões)");
+   console.log("Programa Inspira Gente em "+p+": "+count+" alteração(ões)");
  }
 }
 if(total===0) throw Error("Nenhuma ocorrência encontrada nos arquivos do site; revisar geração da página.");
-if(!readFileSync("public/landing.html","utf8").includes("Projeto Inspira")) throw Error("Landing não contém marca nova.");
+if(!readFileSync("public/landing.html","utf8").includes("Programa Inspira Gente")) throw Error("Landing não contém marca nova.");
 if(readFileSync("public/landing.html","utf8").includes("Alma Cuidada"))throw Error("Landing ainda contém marca antiga.");
 console.log("Substituições concluídas: "+total+" ocorrências em "+changed+" arquivo(s), com concordância e preposições ajustadas.");
