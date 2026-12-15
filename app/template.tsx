@@ -66,7 +66,35 @@ function updateOffer() {
   else if(v.includes("sessenta e dois centavos por dia no primeiro mês"))n.nodeValue=v.replace("sessenta e dois centavos por dia no primeiro mês","um real e vinte e três centavos por dia");
  }
 }
+
+function adjustCheckoutTrust(){
+ const trust=document.querySelector<HTMLElement>("section.confidence");
+ const checkout=document.querySelector<HTMLElement>("section#inscricao");
+ if(!trust||!checkout)return;
+ const first=trust.querySelector<HTMLElement>(".confidence-grid article:first-child");
+ const heading=first?.querySelector("strong");
+ const subtitle=first?.querySelector("span");
+ if(heading) heading.textContent="7 dias de garantia";
+ if(subtitle) subtitle.textContent="Mas tenho certeza que você não precisará disso!";
+ trust.classList.add("confidence-compact");
+ if(checkout.nextElementSibling!==trust) checkout.insertAdjacentElement("afterend",trust);
+ if(!document.getElementById("discipulendo-confidence-compact-css")){
+  const style=document.createElement("style");
+  style.id="discipulendo-confidence-compact-css";
+  style.textContent=[
+   "section.confidence.confidence-compact{padding:22px 18px 26px!important;background:#140b1e!important}",
+   "section.confidence.confidence-compact .section-kicker{font-size:9px!important;letter-spacing:.14em!important;margin:0 0 12px!important;text-align:center!important}",
+   "section.confidence.confidence-compact .confidence-grid{max-width:1040px!important;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}",
+   "section.confidence.confidence-compact .confidence-grid article{min-height:0!important;padding:13px 15px!important;border-radius:12px!important;box-shadow:none!important}",
+   "section.confidence.confidence-compact .confidence-grid article strong{font-size:clamp(13px,1.5vw,17px)!important;line-height:1.22!important;margin-bottom:6px!important;display:block!important}",
+   "section.confidence.confidence-compact .confidence-grid article span{font-size:clamp(10px,1vw,12px)!important;line-height:1.45!important;display:block!important}",
+   "@media(max-width:650px){section.confidence.confidence-compact{padding:17px 12px 21px!important}section.confidence.confidence-compact .confidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}section.confidence.confidence-compact .confidence-grid article{padding:11px!important}section.confidence.confidence-compact .confidence-grid article strong{font-size:14px!important}section.confidence.confidence-compact .confidence-grid article span{font-size:11px!important}}"
+  ].join("\n");
+  document.head.appendChild(style);
+ }
+}
+
 export default function Template({children}:{children:ReactNode}){
- useEffect(()=>{updateOffer()},[]);
+ useEffect(()=>{updateOffer();adjustCheckoutTrust()},[]);
  return <>{children}</>;
 }
