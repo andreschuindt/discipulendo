@@ -7,7 +7,7 @@ if(end<0)throw Error("Fim da vitrine não encontrado");
 const section=html.slice(start,end+10);
 const footer=section.match(/<div class="dv-footer">[\s\S]*?<\/div><\/div><\/div>\s*<\/section>/);
 if(!footer)throw Error("Rodapé CTA não encontrado");
-const inner=footer[0].replace(/\s*<\/section>$/,"");
+const inner=footer[0].replace(/\s*<\/section>$/,"").replace(/<\/div>\s*$/,"");
 const replacement='<section id="vitrine-discipulendo" class="dv-section dv-section-only-cta" aria-label="Explore a vitrine oficial do Discipulendo"><div class="dv-wrap">'+inner+'</div></section>';
 html=html.slice(0,start)+replacement+html.slice(end+10);
 html=html.replace("</head>",'<style id="dv-only-cta-css">.dv-section-only-cta{padding:48px 20px 56px}.dv-section-only-cta .dv-footer{margin-top:0}@media(max-width:600px){.dv-section-only-cta{padding:32px 14px}}</style></head>');
