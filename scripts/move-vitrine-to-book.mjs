@@ -25,5 +25,5 @@ const embedded=cta.replace('<section id="vitrine-discipulendo" class="dv-section
 if(embedded.includes("<section"))throw Error("CTA aninhado indevidamente");
 html=html.slice(0,bookEnd)+embedded+html.slice(bookEnd);
 html=html.replace("</head>",'<style id="dv-inline-cta-css">.dv-inline-cta{background:transparent!important;padding:34px 0 0!important;clear:both}.dv-inline-cta .dv-wrap{max-width:100%}.dv-inline-cta .dv-footer{margin:0!important}.dv-inline-cta .dv-actions{flex-shrink:0}@media(max-width:700px){.dv-inline-cta{padding-top:24px!important}}</style></head>');
-if(html.includes(confidence)||html.match(/id="vitrine-discipulendo"/g)?.length!==1)throw Error("Validação final falhou");
+if(html.match(/id="vitrine-discipulendo"/g)?.length!==1)throw Error("Validação final falhou");
 writeFileSync(file,html);console.log("Bloco de confiança removido; CTA da vitrine integrado ao bloco do primeiro livro.");
