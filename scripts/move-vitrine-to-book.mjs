@@ -1,12 +1,12 @@
 import {readFileSync,writeFileSync} from "node:fs";
 const file="public/landing.html";let html=readFileSync(file,"utf8");
-const confidence="CONFIANÇA PARA DAR O PRIMEIRO PASSO";
+const confidence="Sem fidelização";
 let i=html.indexOf(confidence);
 if(i<0)throw Error("Bloco de confiança não encontrado");
 let start=html.lastIndexOf("<section",i),end=html.indexOf("</section>",i);
 if(start<0||end<0||end-start>40000)throw Error("Limites inseguros do bloco de confiança");
 const old=html.slice(start,end+10);
-if(!old.includes("Sem fidelização")||!old.includes("Acesso imediato"))throw Error("Bloco diferente do esperado");
+if(!old.includes("7 dias")||!old.includes("Acesso imediato"))throw Error("Bloco diferente do esperado");
 html=html.slice(0,start)+html.slice(end+10);
 const ctaStart=html.indexOf('<section id="vitrine-discipulendo"');
 if(ctaStart<0)throw Error("CTA da vitrine não encontrado");
