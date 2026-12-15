@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from "node:fs";
 const file="public/landing.html";let html=readFileSync(file,"utf8");
 if(html.includes('id="ds-vsl"'))throw Error("Blocos já inseridos");
-const sections=[...html.matchAll(/<section\\b[^>]*>/gi)];
+const sections=[...html.matchAll(/<section[^>]*>/gi)];
 if(sections.length<3)throw Error("Estrutura de seções inesperada");
 const heroEnd=html.indexOf("</section>",sections[0].index);
 if(heroEnd<0)throw Error("Hero sem fechamento");
