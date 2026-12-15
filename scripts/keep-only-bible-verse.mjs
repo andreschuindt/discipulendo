@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync} from "node:fs";
+const file="public/landing.html";let html=readFileSync(file,"utf8");
+const heading="Como seria então";
+const at=html.indexOf(heading);
+if(at<0)throw Error("Bloco 'Como seria então' não encontrado");
+const open=html.lastIndexOf("<section",at);
+const close=html.indexOf("</section>",at);
+if(open<0||close<0)throw Error("Limites da seção não encontrados");
+const section=html.slice(open,close+10);
+if(!section.includes("2 PEDRO 3:18")&&!section.includes("2 Pedro 3:18")&&!section.includes("2 Pedro 3.18"))throw Error("Versículo não localizado na seção");
+const quote=section.match(/<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/i);
+const quoteText=quote?quote[0]:'<blockquote>“Cresçam, porém, na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo. A ele seja a glória, agora e para sempre! Amém.” <cite>2 PEDRO 3:18</cite></blockquote>';
+const replacement='<section id="versiculo-2-pedro" class="versiculo-isolado"><div class="versiculo-wrap"><p class="versiculo-kicker">✦ UMA PALAVRA PARA A SUA JORNADA</p>'+quoteText+'</div></section>';
+html=html.slice(0,open)+replacement+html.slice(close+10);
+html=html.replace("</head>",'<style id="versiculo-isolado-css">.versiculo-isolado{background:#140a1e;padding:56px 20px 66px;color:#fff0d6}.versiculo-wrap{max-width:840px;margin:0 auto;border-left:2px solid #d9ae68;background:linear-gradient(90deg,#d6ad6415,transparent);padding:20px 28px}.versiculo-kicker{color:#e8bc72;font-size:11px;letter-spacing:.17em;font-weight:800;margin:0 0 14px}.versiculo-isolado blockquote{margin:0;font:italic clamp(21px,2.8vw,30px)/1.55 Georgia,serif;color:#f8e9d2}.versiculo-isolado cite,.versiculo-isolado blockquote small{display:block;margin-top:18px;font:800 11px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#e8bd76;text-transform:uppercase}@media(max-width:600px){.versiculo-isolado{padding:40px 16px}.versiculo-wrap{padding:18px}}</style></head>');
+if(html.includes(heading))throw Error("Conteúdo antigo ainda presente");
+writeFileSync(file,html);console.log("Bloco removido; versículo 2 Pedro 3:18 preservado.");
