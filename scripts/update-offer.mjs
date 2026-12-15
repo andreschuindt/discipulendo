@@ -48,7 +48,7 @@ const styles = [
 '</style>'
 ].join("");
 if(!html.includes('id="discipulendo-oferta-revisada"'))html=html.replace("</head>",styles+"</head>");
-for(const must of ["SOMOSDISCIPULOS","R$ 37,00",checkout,"Um cupom exclusivo para você."])if(!html.includes(must))throw Error("Falta conteúdo: "+must);
+for(const must of ["SOMOSDISCIPULOS","R$ 37,00",checkout,"Seu cupom de R$ 10 de desconto já está incluso"])if(!html.includes(must))throw Error("Falta conteúdo: "+must);
 if(html.includes("18,50")||html.includes("50% OFF"))throw Error("Preço promocional antigo permanece");
 writeFileSync(file,html);
 console.log("Página oficial corrigida: "+file+" ("+html.length+" caracteres)");
