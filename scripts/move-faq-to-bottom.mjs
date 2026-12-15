@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync} from "node:fs";
+const file="public/landing.html";let html=readFileSync(file,"utf8");
+const start=html.indexOf('<section class="faq" id="duvidas">');
+const end=start<0?-1:html.indexOf('</section>',start);
+const footer=html.indexOf('<footer id="contato">');
+if(start<0||end<0||footer<0||start>footer)throw Error("Não foi possível identificar a seção FAQ e o rodapé");
+const faq=html.slice(start,end+'</section>'.length);
+html=html.slice(0,start)+html.slice(end+'</section>'.length);
+const target=html.indexOf('<footer id="contato">');
+html=html.slice(0,target)+faq+html.slice(target);
+if(html.indexOf('<section class="faq" id="duvidas">')>html.indexOf('<footer id="contato">'))throw Error("FAQ não foi posicionada antes do rodapé");
+if(html.split('<section class="faq" id="duvidas">').length!==2)throw Error("FAQ duplicada");
+writeFileSync(file,html);
+console.log("FAQ reposicionada imediatamente antes do rodapé");
