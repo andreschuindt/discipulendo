@@ -21,7 +21,7 @@ if(book<0)throw Error("Seção do primeiro livro não encontrada");
 const bookStart=html.lastIndexOf("<section",book);
 const bookEnd=html.indexOf("</section>",book);
 if(bookStart<0||bookEnd<0||bookEnd-bookStart>50000)throw Error("Limites inseguros da seção do livro");
-const embedded=cta.replace('<section id="vitrine-discipulendo" class="dv-section dv-section-only-cta" aria-label="Explore a vitrine oficial do Discipulendo">','<div id="vitrine-discipulendo" class="dv-section dv-section-only-cta dv-inline-cta" aria-label="Explore a vitrine oficial do Discipulendo">').replace(/<\\/section>$/,'</div>');
+const embedded=cta.replace('<section id="vitrine-discipulendo" class="dv-section dv-section-only-cta" aria-label="Explore a vitrine oficial do Discipulendo">','<div id="vitrine-discipulendo" class="dv-section dv-section-only-cta dv-inline-cta" aria-label="Explore a vitrine oficial do Discipulendo">').replace('</section>','</div>');
 if(embedded.includes("<section"))throw Error("CTA aninhado indevidamente");
 html=html.slice(0,bookEnd)+embedded+html.slice(bookEnd);
 html=html.replace("</head>",'<style id="dv-inline-cta-css">.dv-inline-cta{background:transparent!important;padding:34px 0 0!important;clear:both}.dv-inline-cta .dv-wrap{max-width:100%}.dv-inline-cta .dv-footer{margin:0!important}.dv-inline-cta .dv-actions{flex-shrink:0}@media(max-width:700px){.dv-inline-cta{padding-top:24px!important}}</style></head>');
