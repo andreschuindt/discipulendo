@@ -1,5 +1,5 @@
 {
   "framework": "nextjs",
-  "buildCommand": "node scripts/generate-landing.mjs && node scripts/update-offer.mjs && node scripts/generate-favicon.mjs && node scripts/update-og.mjs && node scripts/rename-alma-to-inspira.mjs && node scripts/highlight-inspira-vitrine.mjs && node scripts/add-99mais1-sponsorship.mjs && node scripts/rebrand-alma-missionaria.mjs && node scripts/finalize-inspira-gente.mjs && node scripts/finalize-checkout-links.mjs && node scripts/highlight-inspira-bonus.mjs && node scripts/move-faq-to-bottom.mjs && node scripts/add-discipulendo-vitrine.mjs && node scripts/keep-only-bible-verse.mjs && npx next build",
+  "buildCommand": "node scripts/generate-landing.mjs && node scripts/update-offer.mjs && node scripts/generate-favicon.mjs && node scripts/update-og.mjs && node scripts/rename-alma-to-inspira.mjs && node scripts/highlight-inspira-vitrine.mjs && node scripts/add-99mais1-sponsorship.mjs && node scripts/rebrand-alma-missionaria.mjs && node scripts/finalize-inspira-gente.mjs && node scripts/finalize-checkout-links.mjs && node scripts/highlight-inspira-bonus.mjs && node scripts/move-faq-to-bottom.mjs && node scripts/add-discipulendo-vitrine.mjs && node scripts/keep-only-bible-verse.mjs && node scripts/remove-two-sections.mjs && npx next build",
   "installCommand": "npm install"
 }
