@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from "node:fs";
+const file="public/landing.html";
+let html=readFileSync(file,"utf8");
+const title="Muito mais conteúdo para você";
+const i=html.indexOf(title);
+if(i<0)throw Error("Seção de destaques não encontrada");
+const start=html.lastIndexOf("<section",i);
+const end=html.indexOf("</section>",i);
+if(start<0||end<0||i-start>20000||end-i>45000)throw Error("Limites da seção não são seguros");
+const section=html.slice(start,end+10);
+if(!section.includes("Curadoria especializada")||!section.includes("Livros narrados e literacia familiar"))throw Error("Seção não corresponde ao anexo");
+html=html.slice(0,start)+html.slice(end+10);
+if(html.includes(title))throw Error("Título ainda presente");
+writeFileSync(file,html);
+console.log("Removido bloco de seis destaques do Programa Inspira Gente.");
