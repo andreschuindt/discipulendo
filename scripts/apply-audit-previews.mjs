@@ -46,7 +46,7 @@ html = html.replace(
 // sai o título repetido do hero, entra layout criativo no mesmo lugar.
 {
   const realidade = `<section id="realidade" class="ds-extra ds-realidade" aria-labelledby="ds-realidade-title"><div class="ds-container"><p class="ds-eyebrow">TALVEZ ESTA SEJA A SUA REALIDADE</p><h2 id="ds-realidade-title">Talvez você se <em>reconheça aqui.</em></h2><p class="ds-realidade-intro">Você não está sozinho(a). Muita gente sincera deseja crescer, mas se perde entre a rotina, o cansaço e uma quantidade infinita de conteúdos. No silêncio do seu coração, você sabe que não quer continuar vivendo a fé no piloto automático.</p><div class="ds-realidade-grid"><article><span>01</span><strong>Falta de constância</strong><p>Você começa bem, mas a leitura vai ficando para depois — e a culpa ocupa o lugar da fome de Deus.</p></article><article><span>02</span><strong>Dificuldade para compreender</strong><p>Você lê a Bíblia, mas sente que as palavras não criam raízes nem mudam o seu dia a dia.</p></article><article><span>03</span><strong>Muito conteúdo, pouca formação</strong><p>Vídeos, posts e pregações sem fim — e, mesmo assim, a sensação de não estar crescendo.</p></article></div><p class="ds-realidade-close">Se você se reconheceu em pelo menos um desses pontos, <em>esta jornada foi pensada para você.</em></p></div></section>`;
-  const marker = html.indexOf("TALVEZ ESTA SEJA A SUA REALIDADE");
+  const marker = html.search(/talvez esta seja a sua realidade/i);
   if (marker < 0) throw Error("Bloco realidade não encontrado");
   const start = html.lastIndexOf("<section", marker);
   const end = html.indexOf("</section>", marker);
