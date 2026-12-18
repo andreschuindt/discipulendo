@@ -10,9 +10,9 @@ const oldCta = "Começar por R$ 37,00";
 const newCta = "1º mês por R$ 12* (PROMOÇÃO)";
 const instagramPattern = /https?:\/\/(?:www\.)?instagram\.com\/andreschuindt\/?/g;
 const linktree = "https://linktr.ee/almacuidada";
-const cardTitlePattern = />(\s*)INSTAGRAM(\s*)</g;
+const cardTitlePattern = />(\s*)Instagram(\s*)</gi;
 const cardTextPattern = />(\s*)@andreschuindt(\s*)</g;
-const cardLabelPattern = /INSTAGRAM\s+@andreschuindt/g;
+const cardLabelPattern = /Instagram\s+@andreschuindt/gi;
 const allowedExt = /\.(?:html|tsx?|jsx?|json|mdx?|txt|xml)$/i;
 const files = [];
 
@@ -69,7 +69,7 @@ if (!landing.includes(linktree)) throw Error("Linktree ausente da página princi
 if (/instagram\.com\/andreschuindt/.test(landing)) throw Error("Link antigo do Instagram ainda presente.");
 if (!landing.includes("LINKS ÚTEIS")) throw Error("Novo título do card ausente da página principal.");
 if (!landing.includes("Acesse aqui estes links úteis")) throw Error("Novo texto do card ausente da página principal.");
-if (/>\s*INSTAGRAM\s*</.test(landing)) throw Error("Título antigo do card ainda presente.");
+if (/>\s*Instagram\s*</i.test(landing)) throw Error("Título antigo do card ainda presente.");
 if (/>\s*@andreschuindt\s*</.test(landing)) throw Error("Texto antigo do card ainda presente.");
 console.log(
   "Botão mobile: " + ctaReplacements + " ocorrência(s) -> \"" + newCta + "\"; " +
