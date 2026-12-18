@@ -1,0 +1,54 @@
+import { readFileSync, writeFileSync } from "node:fs";
+
+// Prévias da auditoria de 17/12/2026, aprovadas por André:
+// 1) Abertura que vende (headline + botão com preço, sem caixa de vídeo vazia)
+// 2) Confiança sem ficção (membros fundadores no lugar dos depoimentos fictícios)
+// 3) Oferta clara (100 primeiros uma vez, incluídos alinhados, garantia em 1 frase)
+const file = "public/landing.html";
+let html = readFileSync(file, "utf8");
+
+function replaceSection(id, replacement, label) {
+  const re = new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?</section>`);
+  if (!re.test(html)) throw Error(`Seção ${label} (#${id}) não encontrada`);
+  html = html.replace(re, replacement);
+}
+
+// ---- Prévia 1: abertura ----
+const hero = `<section id="ds-vsl" aria-labelledby="ds-vsl-title" class="ds-extra ds-vsl ds-hero-audit"><div class="ds-container"><p class="ds-eyebrow">PARA QUEM AMA JESUS, LER E APRENDER</p><h1 id="ds-vsl-title">Você ama Jesus. Mas sente que sua fé entrou no <em>piloto automático?</em></h1><p class="ds-hero-sub">Uma jornada de formação cristã pela leitura: 2 aulas guiadas por mês, comunidade e prática — sem sobrecarga de conteúdo.</p><a class="ds-cta ds-hero-cta" href="#inscricao">Começar por R$ 12 no 1º mês →</a><p class="ds-hero-trust">Depois R$ 37/mês &nbsp;•&nbsp; Sem fidelização &nbsp;•&nbsp; 7 dias de garantia</p></div></section>`;
+replaceSection("ds-vsl", hero, "abertura");
+
+// ---- Prévia 2: membros fundadores ----
+const founders = `<section id="ds-depoimentos" class="ds-extra ds-founders" aria-labelledby="ds-founders-title"><div class="ds-container"><p class="ds-eyebrow">MEMBROS FUNDADORES</p><h2 id="ds-founders-title">Você não entra numa plataforma pronta. Você ajuda a <em>fundar uma jornada.</em></h2><div class="ds-founder-grid"><article><strong>✦ Quem conduz</strong><p>André Schuindt — 20 anos de caminhada com Cristo; quase 10 anos como terapeuta e educador.</p></article><article><strong>✦ Primeiro livro da jornada</strong><p><em>O Ego Transformado</em>, de Timothy Keller, com aulas guiadas para ler, refletir e aplicar.</p></article><article><strong>✦ Bônus incluído</strong><p>O devocional <em>Conselhos de um mau pai — De: Pai, Para: Filha</em>.</p></article><article><strong>✦ E ainda</strong><p>Acesso completo ao Inspira Gente, materiais práticos e comunidade.</p></article></div><p class="ds-founders-note">Os depoimentos entram aqui quando forem de assinantes reais, com nome e autorização.</p></div></section>`;
+replaceSection("ds-depoimentos", founders, "depoimentos");
+
+// ---- Prévia 3: oferta clara (textos do card, sem repetir 100 primeiros) ----
+const offerReplacements = [
+  ["✦ OFERTA PROMOCIONAL POR TEMPO LIMITADO ✦", "✦ CONDIÇÃO PARA OS 100 PRIMEIROS ✦"],
+  ["EXCLUSIVO PARA OS 100 PRIMEIROS ASSINANTES", "SEM FIDELIZAÇÃO"],
+  ["Condição especial para os 100 primeiros assinantes", "Seu primeiro mês por"],
+  ["Oferta para os 100 primeiros assinantes, por tempo limitado. Confira as condições no checkout.",
+   "7 dias de garantia para conhecer a plataforma e decidir com tranquilidade."],
+  ["<li>Aulas gravadas disponíveis imediatamente</li><li>Duas novas aulas guiadas por mês</li><li>Materiais, comunidade e acesso ao Inspira Gente</li>",
+   "<li>2 aulas guiadas por mês + materiais práticos</li><li>Comunidade e acesso ao Inspira Gente</li><li>Devocional bônus incluído</li><li>Sua assinatura apoia o Alma Missionária</li>"],
+];
+let offerCount = 0;
+for (const [from, to] of offerReplacements) {
+  if (html.includes(from)) { html = html.replaceAll(from, to); offerCount++; }
+  else console.log("Aviso: texto da oferta não encontrado: " + from.slice(0, 60));
+}
+// Remove o rótulo duplicado "Seu primeiro mês por" se ficar repetido em sequência
+html = html.replace(
+  /(<div class="natal-first-label">Seu primeiro mês por<\/div>)\s*<div class="natal-first-label">Seu primeiro mês por<\/div>/,
+  "$1"
+);
+
+const css = `<style id="ds-audit-css">.ds-hero-audit{padding:84px 20px 76px}.ds-hero-audit h1{font:normal clamp(36px,5.4vw,64px)/1.14 Georgia,serif;margin:16px auto 22px;max-width:900px;color:#fff0d7}.ds-hero-audit h1 em{color:#eac67d}.ds-hero-sub{font-size:clamp(16px,2vw,20px);color:#e6d5e4;max-width:720px;margin:0 auto 34px}.ds-hero-cta{font-size:clamp(16px,2vw,19px);padding:18px 36px}.ds-hero-trust{margin-top:22px;font-weight:700;color:#e5b867;font-size:15px}.ds-founders{background:linear-gradient(160deg,#241033,#170a24)}.ds-founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:920px;margin:36px auto 0;text-align:left}.ds-founder-grid article{background:#2b1438;border:1px solid #6b4a63;border-radius:20px;padding:26px}.ds-founder-grid strong{display:block;color:#eac67d;font-size:18px;margin-bottom:10px}.ds-founder-grid p{margin:0;color:#f3e6d2}.ds-founders-note{font:italic 16px/1.6 Georgia,serif;color:#d8c4d7;margin-top:30px}@media(max-width:700px){.ds-founder-grid{grid-template-columns:1fr}.ds-hero-audit{padding:56px 16px 52px}}</style>`;
+if (!html.includes('id="ds-audit-css"')) html = html.replace("</head>", css + "</head>");
+
+for (const must of ["piloto automático?", "Começar por R$ 12 no 1º mês", "MEMBROS FUNDADORES", "fundar uma jornada"])
+  if (!html.includes(must)) throw Error("Conteúdo novo ausente: " + must);
+for (const gone of ["Em breve: uma mensagem do idealizador", "Personagem fictícia", "randomuser.me"])
+  if (html.includes(gone)) throw Error("Conteúdo antigo ainda presente: " + gone);
+
+writeFileSync(file, html, "utf8");
+console.log(`Prévias da auditoria aplicadas: abertura, fundadores e ${offerCount} ajuste(s) na oferta.`);
