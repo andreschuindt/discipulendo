@@ -42,7 +42,15 @@ html = html.replace(
   "$1"
 );
 
-const css = `<style id="ds-audit-css">.ds-hero-audit{padding:84px 20px 76px}.ds-hero-audit h1{font:normal clamp(36px,5.4vw,64px)/1.14 Georgia,serif;margin:16px auto 22px;max-width:900px;color:#fff0d7}.ds-hero-audit h1 em{color:#eac67d}.ds-hero-sub{font-size:clamp(16px,2vw,20px);color:#e6d5e4;max-width:720px;margin:0 auto 34px}.ds-hero-cta{font-size:clamp(16px,2vw,19px);padding:18px 36px}.ds-hero-trust{margin-top:22px;font-weight:700;color:#e5b867;font-size:15px}.ds-founders{background:linear-gradient(160deg,#241033,#170a24)}.ds-founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:920px;margin:36px auto 0;text-align:left}.ds-founder-grid article{background:#2b1438;border:1px solid #6b4a63;border-radius:20px;padding:26px}.ds-founder-grid strong{display:block;color:#eac67d;font-size:18px;margin-bottom:10px}.ds-founder-grid p{margin:0;color:#f3e6d2}.ds-founders-note{font:italic 16px/1.6 Georgia,serif;color:#d8c4d7;margin-top:30px}@media(max-width:700px){.ds-founder-grid{grid-template-columns:1fr}.ds-hero-audit{padding:56px 16px 52px}}</style>`;
+// Refinos pós-publicação: título da seção seguinte não repete o hero,
+// eyebrow da oferta não duplica o topo do card, contrastes das notas.
+html = html.replace(
+  /(>)\s*Você ama Jesus\. Mas sente que sua fé entrou no piloto automático\?\s*(<\/h2>)/,
+  "$1Talvez você se reconheça aqui.$2"
+);
+html = html.replace("✦ CONDIÇÃO ESPECIAL DE LANÇAMENTO ✦", "✦ OFERTA DE LANÇAMENTO ✦");
+
+const css = `<style id="ds-audit-css">.ds-founders-note{color:#e8d8e6!important;font-size:17px!important}#inscricao .coupon-reminder span{color:#f0e2ef!important;font-size:14px!important}.ds-hero-audit{padding:84px 20px 76px}.ds-hero-audit h1{font:normal clamp(36px,5.4vw,64px)/1.14 Georgia,serif;margin:16px auto 22px;max-width:900px;color:#fff0d7}.ds-hero-audit h1 em{color:#eac67d}.ds-hero-sub{font-size:clamp(16px,2vw,20px);color:#e6d5e4;max-width:720px;margin:0 auto 34px}.ds-hero-cta{font-size:clamp(16px,2vw,19px);padding:18px 36px}.ds-hero-trust{margin-top:22px;font-weight:700;color:#e5b867;font-size:15px}.ds-founders{background:linear-gradient(160deg,#241033,#170a24)}.ds-founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:920px;margin:36px auto 0;text-align:left}.ds-founder-grid article{background:#2b1438;border:1px solid #6b4a63;border-radius:20px;padding:26px}.ds-founder-grid strong{display:block;color:#eac67d;font-size:18px;margin-bottom:10px}.ds-founder-grid p{margin:0;color:#f3e6d2}.ds-founders-note{font:italic 16px/1.6 Georgia,serif;color:#d8c4d7;margin-top:30px}@media(max-width:700px){.ds-founder-grid{grid-template-columns:1fr}.ds-hero-audit{padding:56px 16px 52px}}</style>`;
 if (!html.includes('id="ds-audit-css"')) html = html.replace("</head>", css + "</head>");
 
 for (const must of ["piloto automático?", "Começar por R$ 12 no 1º mês", "MEMBROS FUNDADORES", "fundar uma jornada"])
